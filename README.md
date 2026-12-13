@@ -4,12 +4,16 @@
 
 **Stack:** Python 3.11+ (developed on 3.12) · OpenCV (`opencv-contrib-python`) · NumPy · Flask · PyYAML · optional `face_recognition` (dlib)
 
+![FaceAttend UI flow: sign-in, dashboard, registration, live scanning and reports](design/stitch-exports/demo.gif)
+
+*UI mockups from `design/stitch-exports`. Synthetic names and numbers.
+
 ---
 
 ## Features
 
 - **Face Dataset Generation** — Capture face images per student straight from the webcam. Frames are face-detected, auto-cropped, and saved as `200×200` grayscale PNGs under `data/raw_faces/<student_id>/`, with blurry or face-less frames rejected automatically.
-- **Neural-Network Training** — Trains an OpenCV **LBPH** recogniser as the offline, GPU-free baseline, with an **optional dlib 128-d embedding** backend. Produces a versioned model plus a `model_info.json` manifest recording subjects, samples, accuracy, and timestamp.
+- **Recogniser Training** — Trains an OpenCV **LBPH** (local binary pattern histogram) recogniser as the offline, GPU-free baseline, with an **optional dlib 128-d embedding** backend. Produces a versioned model plus a `model_info.json` manifest recording subjects, samples, accuracy, and timestamp.
 - **Real-Time Attendance Marking** — Annotates a live feed with names and a normalised `0..1` confidence score. Matches at or above the confidence threshold are marked (others labelled `UNKNOWN`), with a per-student cooldown guard preventing duplicate marks and unknown sightings logged to `data/reports/unknowns.csv`.
 - **CSV Report Generation** — Writes a per-session report under `attendance/<YYYY-MM-DD>/<session_id>.csv` (Present / Late / Absent) and an aggregated monthly summary at `attendance/summary_<YYYY-MM>.csv`, both downloadable from the web UI.
 
